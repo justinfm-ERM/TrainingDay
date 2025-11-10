@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ERM Training - 15 Nov 2025 - Exercises Hub</title>
+<style>
+    :root{--btn-bg:var(--green);--btn-bg-hover:#0a8550;--btn-text:#fff;--green:#0a9a59;--green-dark:#067a49;--bg:#f6f9f7;--ink:#0f172a;--muted:#64748b;--card:#ffffff;--border:#e5e7eb;--nim-light:#cceadb;}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;color:var(--ink);background:linear-gradient(180deg,var(--bg),#fff)}
+    header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border)}
+    .top-inner{max-width:1100px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:10px;align-items:center} .brand img{height:28px} .brand h1{margin:0;font-size:clamp(18px,2.4vw,22px);font-weight:900;color:var(--green-dark)}
+    .wrap{max-width:1100px;margin:20px auto 32px;padding:0 16px}
+    .landing{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 12;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);padding:18px}
+    @media(min-width:720px){.card.col-6{grid-column:span 6}}
+    .card h2{margin:0 0 8px 0;font-size:1.2rem;color:var(--green-dark)} .card p{margin:0 0 12px 0;color:var(--muted)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;text-decoration:none;border:none;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer;transition:background .2s ease,transform .06s ease;user-select:none;-webkit-tap-highlight-color:transparent}
+    .btn.primary{background:var(--green);color:#fff} .btn.primary:active{transform:scale(.98)} .btn.primary:hover{background:var(--green-dark)}
+    .btn.ghost{background:#eef7f2;color:#0a3d2b} .btn.ghost:active{transform:scale(.98)}
+    .view{display:none} .view.active{display:block}
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.9rem}
+    /* PV styles */ #pvApp .panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+    #pvApp h3{margin:0 0 10px 0;color:var(--green-dark)} #pvApp label{font-size:12px;color:var(--muted)}
+    #pvApp input,#pvApp select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border)} #pvApp .grid{display:grid;gap:12px}
+    @media(min-width:900px){#pvApp .grid-2{grid-template-columns:1fr 1fr}} #pvApp table{width:100%;border-collapse:collapse;font-size:14px}
+    #pvApp th,#pvApp td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:right} #pvApp th:first-child,#pvApp td:first-child{text-align:left}
+    #pvApp .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px} #pvApp .metric{background:#eef7f2;border:1px solid var(--border);border-radius:10px;padding:12px}
+    #pvApp .metric h4{margin:0;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em} #pvApp .metric p{margin:6px 0 0;font-size:20px;font-weight:800;color:var(--green-dark)}
+    /* NIM styles */ #nimApp .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+    #nimApp h3{margin:0 0 10px 0;color:#067a49} #nimApp label{font-size:12px;color:var(--muted)} #nimApp input[type="number"]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border)}
+    #nimApp .grid{display:grid;gap:12px} @media(min-width:1000px){#nimApp .grid-2{grid-template-columns:1.1fr .9fr}}
+    #nimApp .tbl{width:100%;border-collapse:collapse;font-size:14px} #nimApp .tbl th,#nimApp .tbl td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left}
+    #nimApp .tbl th{color:#067a49;font-weight:700;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+    #nimApp .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} #nimApp .metric{background:#eef7f2;border:1px solid var(--border);border-radius:12px;padding:14px}
+    #nimApp .metric h4{margin:0;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em} #nimApp .metric p{margin:8px 0 0;font-size:22px;font-weight:800;color:#067a49}
+    #nimApp .results{background:var(--nim-light)} #nimApp canvas{width:100%;height:320px;display:block;background:#fff;border:1px solid var(--border);border-radius:12px}
+    .homebar{display:flex;justify-content:flex-end;margin-bottom:8px}
+  
+/* Ensure Calculate button rows sit beneath inputs as a full-width row */
+#pvApp .actions, #nimApp .actions { grid-column: 1 / -1; }
+#pvApp .actions .btn, #nimApp .actions .btn { width: max(180px, 30%); }
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="top-inner">
+<div class="brand">
+<img alt="Logo" src="data:image/png;base64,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"/>
+<h1>ERM Training - 15 Nov 2025 - Exercises Hub</h1>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section aria-hidden="false" class="landing view active" id="landing">
+<div class="card col-6" style="display:flex;align-items:center;gap:16px">
+<div><h2>Welcome</h2><p>Select an exercise below. Use the Home button on each exercise to return here.</p></div>
+</div>
+<div class="card col-6">
+<h2>Exercise A — Present Value (PV) Calculator</h2>
+<p>Discount an instrument with even interim cashflows (% of FV per year) and redemption at maturity.</p>
+<div class="actions"><a class="btn primary" href="#pv" id="goPV">Open PV Calculator</a></div>
+</div>
+<div class="card col-6">
+<h2>Exercise B — NIM Calculator (2022 vs 2021)</h2>
+<p>Compute NIM from Net Interest Income and earning assets with a comparison chart.</p>
+<div class="actions"><a class="btn primary" href="#nim" id="goNIM">Open NIM Calculator</a></div>
+</div>
+</section>
+<section aria-hidden="true" class="view" id="pvSection">
+<div class="homebar"><a class="btn ghost" href="#home" id="homePV">⌂ Home</a></div>
+<div id="pvApp">
+<div class="grid grid-2">
+<div class="panel">
+<h3>Inputs</h3>
+<div class="grid grid-2">
+<div><label>Future Value (FV)</label><input id="pv_fv" placeholder="e.g., 100000" step="0.01" type="number"/></div>
+<div><label>Discount Rate (annual, %)</label><input id="pv_r" placeholder="e.g., 6" step="0.0001" type="number"/></div>
+<div><label>Tenor (years)</label><input id="pv_n" placeholder="e.g., 5" step="1" type="number"/></div>
+<div><label>Interim cashflows (% of FV per year)</label><input id="pv_coup_pct" placeholder="e.g., 4" step="0.0001" type="number"/></div>
+<div><label>Payment Frequency</label>
+<select id="pv_pay_freq">
+<option value="annual">Annual</option>
+<option value="semiannual">Semiannual</option>
+<option value="quarterly">Quarterly</option>
+<option value="monthly">Monthly</option>
+</select>
+</div>
+<div><label>Discounting Period</label>
+<select id="pv_disc_freq">
+<option value="annual">Annual</option>
+<option value="semiannual">Semiannual</option>
+<option value="quarterly">Quarterly</option>
+<option value="monthly">Monthly</option>
+</select>
+</div>
+<div class="actions" style="margin-top:12px"><button class="btn" id="pv_calc_btn">Calculate</button></div>
+</div>
+<div class="kpi">
+<div class="metric"><h4>PV</h4><p id="pv_out">0</p></div>
+<div class="metric"><h4>Total Cashflows</h4><p id="pv_total_cf">0</p></div>
+<div class="metric"><h4>Avg DF</h4><p id="pv_avg_df">0</p></div>
+</div>
+</div>
+<div class="panel">
+<h3>Cashflow &amp; Discounting Table</h3>
+<table>
+<thead><tr><th>Period</th><th>Time (yrs)</th><th>Cashflow</th><th>Discount Factor</th><th>Discounted CF</th></tr></thead>
+<tbody id="pv_table_body"></tbody>
+<tfoot><tr><td style="text-align:right;font-weight:700">Totals</td><td id="pv_sum_cf">0</td><td id="pv_sum_df">—</td><td id="pv_sum_pv">0</td></tr></tfoot>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section aria-hidden="true" class="view" id="nimSection">
+<div class="homebar"><a class="btn ghost" href="#home" id="homeNIM">⌂ Home</a></div>
+<div id="nimApp">
+<div class="grid grid-2">
+<section class="card">
+<h3>Net Interest income</h3>
+<div style="display:grid;gap:12px;grid-template-columns:1fr 1fr">
+<div><label>Net Interest Income — 2022</label><input id="nii2022" placeholder="e.g., 4,700,000" step="0.01" type="number"/></div>
+<div><label>Net Interest Income — 2021</label><input id="nii2021" placeholder="e.g., 4,200,000" step="0.01" type="number"/></div>
+</div>
+<div class="sep" style="height:1px;background:var(--border);margin:12px 0"></div>
+<h3 style="margin:0 0 6px 0;">Earning Assets</h3>
+<table class="tbl" id="assetTable">
+<thead><tr><th style="width:44%">Category</th><th>2022 Balance</th><th>2021 Balance</th></tr></thead>
+<tbody>
+<tr><td>Available-for-sale securities</td><td><input placeholder="2022 Balance" step="0.01" type="number"/></td><td><input placeholder="2021 Balance" step="0.01" type="number"/></td></tr>
+<tr><td>Held-to-maturity securities</td><td><input placeholder="2022 Balance" step="0.01" type="number"/></td><td><input placeholder="2021 Balance" step="0.01" type="number"/></td></tr>
+<tr><td>Net loans</td><td><input placeholder="2022 Balance" step="0.01" type="number"/></td><td><input placeholder="2021 Balance" step="0.01" type="number"/></td></tr>
+</tbody>
+<tfoot><tr><td style="text-align:right;font-weight:700;">Totals</td><td id="assetTot2022">0</td><td id="assetTot2021">0</td></tr></tfoot>
+</table><div class="actions" style="margin-top:12px"><button class="btn" id="nim_calc_btn">Calculate NIM</button></div>
+</section>
+<section class="card results">
+<h3>Results</h3>
+<div class="kpi">
+<div class="metric"><h4>Avg Earning Assets — 2022</h4><p id="aea2022">0</p></div>
+<div class="metric"><h4>Avg Earning Assets — 2021</h4><p id="aea2021">0</p></div>
+<div class="metric"><h4>NII — 2022</h4><p id="niiOut2022">0</p></div>
+<div class="metric"><h4>NII — 2021</h4><p id="niiOut2021">0</p></div>
+<div class="metric"><h4>NIM — 2022</h4><p id="nim2022">—</p></div>
+<div class="metric"><h4>NIM — 2021</h4><p id="nim2021">—</p></div>
+<div class="metric"><h4>NIM in bps — 2022</h4><p id="bps2022">—</p></div>
+<div class="metric"><h4>NIM in bps — 2021</h4><p id="bps2021">—</p></div>
+</div>
+<div class="sep" style="height:1px;background:var(--border);margin:12px 0"></div>
+<h3 class="chart-title" style="color:#067a49;margin:0 0 8px 0;">NIM Comparison (2022 vs 2021)</h3>
+<div class="chart-wrap"><canvas id="nimChart"></canvas></div>
+<div class="sep" style="height:1px;background:var(--border);margin:12px 0"></div>
+<h3 style="margin:0 0 8px 0;color:#067a49;">2022 vs 2021 Snapshot</h3>
+<table class="tbl" style="background:rgba(255,255,255,0.65)">
+<thead><tr><th>Metric</th><th>2022</th><th>2021</th><th>Δ (2022 − 2021)</th></tr></thead>
+<tbody id="cmpBody">
+<tr><td>NII</td><td id="cmpNii22">0</td><td id="cmpNii21">0</td><td id="cmpNiiChg">0</td></tr>
+<tr><td>Avg Earning Assets</td><td id="cmpAea22">0</td><td id="cmpAea21">0</td><td id="cmpAeaChg">0</td></tr>
+<tr><td>NIM (bps)</td><td id="cmpNim22">—</td><td id="cmpNim21">—</td><td id="cmpNimChg">—</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+</div>
+</section>
+<footer>© 2025 • For training use • Single-file hub</footer>
+</main>
+<script>
+    function show(el){el.classList.add('active');el.setAttribute('aria-hidden','false');}
+    function hide(el){el.classList.remove('active');el.setAttribute('aria-hidden','true');}
+    const landing=document.getElementById('landing'), pvSection=document.getElementById('pvSection'), nimSection=document.getElementById('nimSection');
+
+    function route(){
+      const h=(location.hash||'#home').toLowerCase();
+      hide(landing);hide(pvSection);hide(nimSection);
+      if(h==='#pv'){show(pvSection);window.scrollTo(0,0);}
+      else if(h==='#nim'){show(nimSection);window.scrollTo(0,0);}
+      else{show(landing);}
+    }
+    window.addEventListener('hashchange', route, false);
+    window.addEventListener('DOMContentLoaded', route, false);
+
+    // Numbers and formatting
+    function num(v){const x=parseFloat(v);return Number.isFinite(x)?x:0;}
+    function fmt(n,dec=2){return n.toLocaleString(undefined,{maximumFractionDigits:dec,minimumFractionDigits:dec});}
+
+    // PV logic
+    
+    const pv_fv=document.getElementById('pv_fv'),
+          pv_r=document.getElementById('pv_r'),
+          pv_n=document.getElementById('pv_n'),
+          pv_c=document.getElementById('pv_coup_pct'),
+          pv_pay=document.getElementById('pv_pay_freq'),
+          pv_disc=document.getElementById('pv_disc_freq');
+
+    function freqToM(val){
+      switch((val||'').toLowerCase()){
+        case 'semiannual': return 2;
+        case 'quarterly': return 4;
+        case 'monthly': return 12;
+        default: return 1; // annual
+      }
+    }
+
+    function pv_recalc(){
+      const FV = num(pv_fv.value);
+      const r_annual = num(pv_r.value)/100;
+      const N_years = Math.max(0, Math.floor(num(pv_n.value)));
+      const coup_pct = num(pv_c.value)/100;
+      const mPay = freqToM(pv_pay.value);
+      const mDisc = freqToM(pv_disc.value);
+
+      const tbody=document.getElementById('pv_table_body');
+      tbody.innerHTML='';
+
+      if(!(FV>0) || !(N_years>0) || !(r_annual>=0)){
+        document.getElementById('pv_sum_cf').textContent='0';
+        document.getElementById('pv_sum_df').textContent='—';
+        document.getElementById('pv_sum_pv').textContent='0';
+        document.getElementById('pv_out').textContent='0';
+        document.getElementById('pv_total_cf').textContent='0';
+        document.getElementById('pv_avg_df').textContent='—';
+        return;
+      }
+
+      const totalPeriods = N_years * mPay;
+      const cfPerPeriod = FV * coup_pct / mPay;
+
+      let sumPV=0, sumCF=0, sumDF=0;
+
+      for(let k=1; k<=totalPeriods; k++){
+        const t_years = k / mPay;
+        const cf = cfPerPeriod + (k===totalPeriods ? FV : 0);
+        const df = 1 / Math.pow(1 + r_annual/mDisc, mDisc * t_years);
+        const pvcf = cf * df;
+
+        sumPV += pvcf;
+        sumCF += cf;
+        sumDF += df;
+
+        const tr=document.createElement('tr');
+
+        const tdPer=document.createElement('td'); tdPer.style.textAlign='left'; tdPer.textContent=String(k);
+        const tdTime=document.createElement('td'); tdTime.textContent=t_years.toFixed(3);
+        const tdCF=document.createElement('td'); tdCF.textContent=fmt(cf);
+        const tdDF=document.createElement('td'); tdDF.textContent=df.toFixed(6);
+        const tdPVCF=document.createElement('td'); tdPVCF.textContent=fmt(pvcf);
+
+        tr.append(tdPer, tdTime, tdCF, tdDF, tdPVCF);
+        tbody.appendChild(tr);
+      }
+
+      const avgDF = totalPeriods>0 ? (sumDF/totalPeriods) : NaN;
+
+      document.getElementById('pv_sum_cf').textContent=fmt(sumCF);
+      document.getElementById('pv_sum_df').textContent=Number.isFinite(avgDF)?avgDF.toFixed(6):'—';
+      document.getElementById('pv_sum_pv').textContent=fmt(sumPV);
+
+      document.getElementById('pv_out').textContent=fmt(sumPV);
+      document.getElementById('pv_total_cf').textContent=fmt(sumCF);
+      document.getElementById('pv_avg_df').textContent=Number.isFinite(avgDF)?avgDF.toFixed(6):'—';
+    }
+
+    document.getElementById('pv_calc_btn')?.addEventListener('click', pv_recalc);
+
+
+    // NIM logic
+    function bpsVal(n){return Number.isFinite(n)?Math.round(n*10000):NaN;}
+    const nimEl={nii2022:document.getElementById('nii2022'),nii2021:document.getElementById('nii2021'),tableBody:document.querySelector('#assetTable tbody'),
+      aTot22:document.getElementById('assetTot2022'),aTot21:document.getElementById('assetTot2021'),aea22:document.getElementById('aea2022'),aea21:document.getElementById('aea2021'),
+      niiOut22:document.getElementById('niiOut2022'),niiOut21:document.getElementById('niiOut2021'),nim22:document.getElementById('nim2022'),nim21:document.getElementById('nim2021'),
+      bps22:document.getElementById('bps2022'),bps21:document.getElementById('bps2021'),
+      cmpNii22:document.getElementById('cmpNii22'),cmpNii21:document.getElementById('cmpNii21'),cmpNiiChg:document.getElementById('cmpNiiChg'),
+      cmpAea22:document.getElementById('cmpAea22'),cmpAea21:document.getElementById('cmpAea21'),cmpAeaChg:document.getElementById('cmpAeaChg'),
+      cmpNim22:document.getElementById('cmpNim22'),cmpNim21:document.getElementById('cmpNim21'),cmpNimChg:document.getElementById('cmpNimChg'),
+      chart:document.getElementById('nimChart').getContext('2d')};
+
+    function sumCol(i){return [...nimEl.tableBody.querySelectorAll('tr')].reduce((s,r)=>s+num(r.querySelectorAll('input')[i].value),0);}
+    function drawNimChart(n22,n21){const canvas=document.getElementById('nimChart'),ctx=nimEl.chart,rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+      canvas.width=Math.floor(rect.width*dpr);canvas.height=Math.floor(rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const w=canvas.clientWidth,h=canvas.clientHeight;
+      ctx.clearRect(0,0,w,h);if(!(Number.isFinite(n22)&&Number.isFinite(n21))){ctx.fillStyle='#64748B';ctx.font='14px system-ui';ctx.fillText('Enter NII and asset balances to view NIM chart.',12,24);return;} 
+      const m={top:16,right:16,bottom:36,left:44},cw=w-m.left-m.right,ch=h-m.top-m.bottom,v22=n22*100,v21=n21*100,vmax=Math.max(v22,v21,0),yMax=vmax>0?Math.ceil(vmax*1.25*10)/10:1,yTicks=5;
+      ctx.strokeStyle='#CBD5E1';ctx.beginPath();ctx.moveTo(m.left,h-m.bottom);ctx.lineTo(w-m.right,h-m.bottom);ctx.moveTo(m.left,m.top);ctx.lineTo(m.left,h-m.bottom);ctx.stroke();
+      ctx.fillStyle='#64748B';ctx.font='12px system-ui';for(let i=0;i<=yTicks;i++){const t=i/yTicks*yMax,y=(h-m.bottom)-(t/yMax)*ch;ctx.strokeStyle='#E2E8F0';ctx.beginPath();ctx.moveTo(m.left,y);ctx.lineTo(w-m.right,y);ctx.stroke();ctx.fillText(t.toFixed(2)+'%',6,y+4);}
+      const cats=['2022','2021'],vals=[v22,v21],barW=Math.min(80,cw/(cats.length*2)),gap=barW;let x=m.left+(cw-(barW*cats.length+gap*(cats.length-1)))/2;
+      vals.forEach((val,i)=>{const barH=(val/yMax)*ch,y=(h-m.bottom)-barH;ctx.fillStyle=i===0?'#0a9a59':'#067a49';ctx.fillRect(x,y,barW,barH);ctx.fillStyle='#0B1323';ctx.textAlign='center';ctx.fillText(cats[i],x+barW/2,h-m.bottom+18);ctx.fillText(val.toFixed(2)+'%',x+barW/2,y-6);x+=barW+gap;}); }
+    function nim_recalc(){const a22=sumCol(0),a21=sumCol(1);nimEl.aTot22.textContent=fmt(a22);nimEl.aTot21.textContent=fmt(a21);const NII22=num(nimEl.nii2022.value),NII21=num(nimEl.nii2021.value);
+      nimEl.aea22.textContent=fmt(a22);nimEl.aea21.textContent=fmt(a21);nimEl.niiOut22.textContent=fmt(NII22);nimEl.niiOut21.textContent=fmt(NII21);
+      const NIM22=a22>0?(NII22/a22):NaN,NIM21=a21>0?(NII21/a21):NaN,b22=Number.isFinite(NIM22)?Math.round(NIM22*10000):NaN,b21=Number.isFinite(NIM21)?Math.round(NIM21*10000):NaN;
+      nimEl.nim22.textContent=Number.isFinite(NIM22)?(NIM22*100).toFixed(2)+'%':'—';nimEl.nim21.textContent=Number.isFinite(NIM21)?(NIM21*100).toFixed(2)+'%':'—';
+      nimEl.bps22.textContent=Number.isFinite(b22)?b22.toLocaleString():'—';nimEl.bps21.textContent=Number.isFinite(b21)?b21.toLocaleString():'—';
+      nimEl.cmpNii22.textContent=fmt(NII22);nimEl.cmpNii21.textContent=fmt(NII21);nimEl.cmpNiiChg.textContent=fmt(NII22-NII21);
+      nimEl.cmpAea22.textContent=fmt(a22);nimEl.cmpAea21.textContent=fmt(a21);nimEl.cmpAeaChg.textContent=fmt(a22-a21);
+      nimEl.cmpNim22.textContent=Number.isFinite(b22)?b22.toLocaleString():'—';nimEl.cmpNim21.textContent=Number.isFinite(b21)?b21.toLocaleString():'—';
+      const chg=(Number.isFinite(b22)&&Number.isFinite(b21))?b22-b21:NaN;nimEl.cmpNimChg.textContent=Number.isFinite(chg)?chg.toLocaleString():'—';drawNimChart(NIM22,NIM21);}
+    document.querySelectorAll('#assetTable tbody input').forEach(inp=>inp.addEventListener('input', ()=>{}));
+    document.getElementById('nii2021').addEventListener('input', ()=>{}); document.getElementById('nii2022').addEventListener('input', ()=>{});
+    window.addEventListener('resize',nim_recalc);
+  document.getElementById('nim_calc_btn')?.addEventListener('click', nim_recalc);
+
+document.getElementById('nim_calc_btn')?.addEventListener('click', nim_recalc);</script>
+</body>
+</html>
